@@ -13,7 +13,7 @@ To set up virtual machines with Kubic locally, please use the [kubic-terraform-k
 Kubic worker nodes should have some number of extra disks attached to use for Ceph storage
 In this example, the nodes have `/dev/vdb`, `/dev/vdc`, `/dev/vdd`, and `/dev/vde`
 
-At this point, the [`kubecel`](https://kubernetes.io/de/docs/tasks/tools/install-kubectl/) command should be working and be connected to your Kubic cluster.
+At this point, the [`kubectl`](https://kubernetes.io/de/docs/tasks/tools/install-kubectl/) command should be working and be connected to your Kubic cluster.
 
 To verify your Kubic cluster, display all nodes known to Kubernetes
 
