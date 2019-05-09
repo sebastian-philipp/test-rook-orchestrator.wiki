@@ -14,6 +14,12 @@ Kubic worker nodes should have some number of extra disks attached to use for Ce
 In this example, the nodes have `/dev/vdb`, `/dev/vdc`, `/dev/vdd`, and `/dev/vde`
 
 At this point, the [`kubecel`](https://kubernetes.io/de/docs/tasks/tools/install-kubectl/) command should be working and be connected to your Kubic cluster.
+
+To verify your Kubic cluster, display all nodes known to Kubernetes
+
+```
+kubectl get nodes
+```
  
 ## Installation
 
