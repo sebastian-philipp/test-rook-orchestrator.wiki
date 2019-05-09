@@ -1,8 +1,8 @@
 # Running a Ceph cluster with Rook on openSUSE Kubic
 
-Kubic is a certified Kubernetes distribution & container-related technologies built by the openSUSE community
+[Kubic](https://kubic.opensuse.org/) is a certified Kubernetes distribution & container-related technologies built by the openSUSE community
 
-Rook is a a Storage Orchestrator for Kubernetes
+[Rook](https://rook.io) is a a Storage Orchestrator for Kubernetes. For general details, please refer to the [official documentation](https://rook.io/docs/rook/master/)
 
 ## Setting up a Kubic cluster
 
@@ -13,9 +13,13 @@ To set up virtual machines with Kubic locally, please use the [kubic-terraform-k
 Kubic worker nodes should have some number of extra disks attached to use for Ceph storage
 In this example, the nodes have `/dev/vdb`, `/dev/vdc`, `/dev/vdd`, and `/dev/vde`
 
-At this point, the `kubecel` command should be working and be connected to your Kubic cluster.
+At this point, the [`kubecel`](https://kubernetes.io/de/docs/tasks/tools/install-kubectl/) command should be working and be connected to your Kubic cluster.
  
 ## Installation
+
+Installing a Ceph cluster with Rook is done in three steps. First, we need to setup the Rook operator. Then, we need to initialize the cluster and finally, we need to configure the cluster with OSDs and gateways. 
+
+### Download the Kubernetes Manifests
 
 In order to properly set up a Ceph cluster with Rook, we will need to download Kubernetes Manifest files:
 
@@ -25,6 +29,13 @@ wget https://raw.githubusercontent.com/rook/rook/master/cluster/examples/kuberne
 wget https://raw.githubusercontent.com/rook/rook/master/cluster/examples/kubernetes/ceph/cluster-minimal.yaml
 wget https://raw.githubusercontent.com/rook/rook/master/cluster/examples/kubernetes/ceph/toolbox.yaml
 ```
+
+Where
+
+* `common.yaml` contains some common manifests, like the namespace and custom resource definitions.
+* `operator.yaml` contains the necessary manifests to run the Rook operator.
+* `cluster-minimal.yaml` contains a custom resource defining a simple Ceph cluster.
+* `toolbox.yaml` contains a POD for executing the `ceph` command line tool.
 
 Now, we need to adjust the Kubernetes manifest files to your Kubic cluster.
 
